@@ -1,10 +1,59 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { navItems, sections } from "@/content/sections";
+import { FakeIntersectionObserver } from "@/test/fake-intersection-observer";
 import Home from "./page";
 
 describe("Home", () => {
-  it("renders the main heading", () => {
+  afterEach(cleanup);
+
+  beforeEach(() => {
+    vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("mostra as 9 seções do registro, na ordem, com id estável", () => {
+    const { container } = render(<Home />);
+    const expected = sections.map((section) => section.id);
+    const rendered = Array.from(container.querySelectorAll("[id]"))
+      .map((element) => element.id)
+      .filter((id) => (expected as string[]).includes(id));
+    expect(rendered).toEqual(expected);
+  });
+
+  it("usa os landmarks certos para navegação, conteúdo e rodapé", () => {
+    const { container } = render(<Home />);
+    expect(container.querySelector("header#navegacao nav")).not.toBeNull();
+    expect(container.querySelector("footer#rodape")).not.toBeNull();
+    expect(container.querySelectorAll("main > section")).toHaveLength(7);
+  });
+
+  it("tem um único h1, no hero", () => {
     render(<Home />);
-    expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
+    const h1 = screen.getAllByRole("heading", { level: 1 });
+    expect(h1).toHaveLength(1);
+    expect(h1[0].closest("section")).toHaveAttribute("id", "inicio");
+  });
+
+  it("liga cada âncora da navegação a uma seção existente", () => {
+    const { container } = render(<Home />);
+    const nav = screen.getByRole("navigation");
+    for (const item of navItems) {
+      const anchor = nav.querySelector(`li a[href="#${item.id}"]`);
+      expect(anchor).toHaveTextContent(item.label);
+      expect(container.querySelector(`#${item.id}`)).not.toBeNull();
+    }
+  });
+
+  it("não contém mais nada do template do create-next-app", () => {
+    const { container } = render(<Home />);
+    const text = container.textContent ?? "";
+    for (const leftover of ["To get started", "Deploy Now", "Documentation", "Templates"]) {
+      expect(text).not.toContain(leftover);
+    }
+    expect(container.querySelector('img[src*="next.svg"], img[src*="vercel.svg"]')).toBeNull();
   });
 });
