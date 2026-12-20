@@ -3,6 +3,8 @@
 Site em **Next.js (App Router) + TypeScript**, gerenciado com **npm**.
 Repositório: `juliocesarfs/my-site` (GitHub). Branch base: `master`.
 
+Requer **Node.js 22.12+** (ver `.nvmrc`); versões anteriores quebram o Vitest.
+
 ## Comandos
 
 | Ação | Comando |
@@ -12,7 +14,7 @@ Repositório: `juliocesarfs/my-site` (GitHub). Branch base: `master`.
 | build | `npm run build` |
 | testes unitários (Vitest) | `npm test` / `npx vitest run <arquivo>` |
 | lint | `npm run lint` |
-| typecheck | `npx tsc --noEmit` |
+| typecheck | `npm run typecheck` (gera os tipos de rota e roda `tsc --noEmit`) |
 | e2e (Playwright) | `npx playwright test` |
 
 A fonte de verdade desses valores é `.specs/agent-workflow/runtime.json`.

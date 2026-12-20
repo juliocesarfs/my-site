@@ -24,3 +24,10 @@ playwright/.cache/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Extras do create-next-app
+/.pnp
+.pnp.*
+*.pem
+npm-debug.log*
+.vercel

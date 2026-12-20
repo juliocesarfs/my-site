@@ -15,7 +15,7 @@
       "test": "npm test",
       "testSingle": "npx vitest run <arquivo>",
       "lint": "npm run lint",
-      "typecheck": "npx tsc --noEmit",
+      "typecheck": "npm run typecheck",
       "e2e": "npx playwright test",
       "runLocal": "npm run dev",
       "deploy": "n/a"
