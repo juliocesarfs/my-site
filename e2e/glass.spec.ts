@@ -73,14 +73,30 @@ test("navegação e GlassCard aplicam o efeito glass", async ({ page }) => {
   }
 });
 
-test("com glass, o texto tem contraste AA na pior composição sobre o fundo", async ({ page }) => {
+test("com glass, o texto do GlassCard tem contraste AA na pior composição sobre o fundo", async ({ page }) => {
+  await page.goto("/");
+  const samples = await textSamples(page);
+  const glass = parseColor((await glassStyles(page, ".glass-card")).background);
+  const surfaces = worstBackdrops(samples).map((backdrop) => over(glass, backdrop));
+  expect(minContrast(samples.card, surfaces)).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
+});
+
+test("com glass, a nav fixa mantém AA com qualquer conteúdo passando por baixo", async ({ page }) => {
   await page.goto("/");
   const samples = await textSamples(page);
   const glass = parseColor((await glassStyles(page, ".site-nav")).background);
-  const surfaces = worstBackdrops(samples).map((backdrop) => over(glass, backdrop));
+  // Pior caso: além do fundo, o texto mais claro da página (títulos) sem
+  // nenhum desfoque atrás do glass.
+  const contentBehind = await page.evaluate(() =>
+    ["#inicio-titulo", "#sobre-titulo"].map(
+      (selector) => getComputedStyle(document.querySelector(selector)!).color,
+    ),
+  );
+  const backdrops = [...worstBackdrops(samples), ...contentBehind.map(parseColor)];
+  const surfaces = backdrops.map((backdrop) => over(glass, backdrop));
   const activeSurfaces = surfaces.map((surface) => over(parseColor(samples.activeBg), surface));
 
-  for (const text of [samples.brand, samples.link, samples.card]) {
+  for (const text of [samples.brand, samples.link]) {
     expect(minContrast(text, surfaces)).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
   }
   expect(minContrast(samples.active, activeSurfaces)).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
