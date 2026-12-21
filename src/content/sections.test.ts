@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { getSection, navItems, sections, sectionsIn } from "./sections";
+import {
+  getSection,
+  navItems,
+  sections,
+  sectionsIn,
+  type SectionDefinition,
+} from "./sections";
 
 const EXPECTED_ORDER = [
   "navegacao",
@@ -45,10 +51,16 @@ describe("registro de seções", () => {
     expect(navItems.map((item) => item.id)).toEqual(EXPECTED_ORDER.slice(1, -1));
   });
 
-  it("marca todo conteúdo provisório com TODO", () => {
-    for (const section of sections) {
-      if (section.region === "header") continue;
-      expect(section.placeholder).toMatch(/TODO/);
-    }
+  it("marca com TODO cada seção ainda provisória, e só elas têm placeholder", () => {
+    const all: readonly SectionDefinition[] = sections;
+    const withPlaceholder = all.filter((section) => section.placeholder !== undefined);
+    expect(withPlaceholder.map((section) => section.id)).toEqual([
+      "stack",
+      "experiencia",
+      "projetos",
+      "contato",
+      "rodape",
+    ]);
+    for (const section of withPlaceholder) expect(section.placeholder).toMatch(/TODO/);
   });
 });

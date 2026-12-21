@@ -1,5 +1,6 @@
 // Registro das seções da home, na ordem em que aparecem na página.
-// Os textos são provisórios (TODO) até as fatias de conteúdo (S2–S4).
+// Seções com `placeholder` ainda não têm conteúdo (fatias S3 e S4); as demais têm
+// arquivo próprio nesta pasta.
 
 export type SectionRegion = "header" | "main" | "footer";
 
@@ -12,7 +13,7 @@ export interface SectionDefinition {
   readonly navLabel?: string;
   /** Nível do título da seção (só para seções do `main`). */
   readonly headingLevel?: 1 | 2;
-  /** Texto provisório; a navegação não tem (usa `site`). */
+  /** Texto provisório (TODO), só nas seções ainda sem conteúdo próprio. */
   readonly placeholder?: string;
 }
 
@@ -25,10 +26,9 @@ export const sections = [
   {
     id: "inicio",
     region: "main",
-    title: "TODO: Seu Nome — Engenheiro de Software Backend",
+    title: "Júlio César",
     navLabel: "Início",
     headingLevel: 1,
-    placeholder: "TODO: frase de posicionamento, CTAs e links (fatia 2).",
   },
   {
     id: "metricas",
@@ -36,7 +36,6 @@ export const sections = [
     title: "Métricas de impacto",
     navLabel: "Métricas",
     headingLevel: 2,
-    placeholder: "TODO: faixa com 3 a 4 números de impacto (fatia 2).",
   },
   {
     id: "sobre",
@@ -44,7 +43,6 @@ export const sections = [
     title: "Sobre",
     navLabel: "Sobre",
     headingLevel: 2,
-    placeholder: "TODO: parágrafo sobre foco técnico (fatia 2).",
   },
   {
     id: "stack",
