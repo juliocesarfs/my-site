@@ -39,7 +39,7 @@ for (const width of [375, 1440]) {
       await expect(page.locator("#stack [data-reveal]")).toHaveAttribute("data-reveal", "visible");
       const result = await page.evaluate((text) => {
         const leaves = Array.from(
-          document.querySelectorAll<HTMLElement>(".hero__tagline, .about p, .metric p, .stack-category *, .experience *"),
+          document.querySelectorAll<HTMLElement>(".hero__intro :not(img), .about p, .metric p, .stack-category *, .experience *"),
         ).filter((element) => element.childElementCount === 0);
         for (const leaf of leaves) leaf.textContent = text;
 
