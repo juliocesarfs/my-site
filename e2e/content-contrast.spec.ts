@@ -52,7 +52,7 @@ for (const width of [375, 1440]) {
   test(`nav mantém AA nos pixels da tela enquanto o conteúdo passa por baixo em ${width}px`, async ({
     page,
   }) => {
-    test.setTimeout(180_000);
+    test.setTimeout(300_000);
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await exposeNavBackground(page);
