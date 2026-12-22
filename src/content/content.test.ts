@@ -2,53 +2,26 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { about } from "./about";
-import { experiences } from "./experience";
 import { hero } from "./hero";
 import { metrics } from "./metrics";
 import { stack } from "./stack";
 
 const publicFile = (href: string) => join(process.cwd(), "public", href);
 
-// Ao receber um dado real do operador, troque o conteúdo e a expectativa aqui.
-describe("conteúdo provisório", () => {
-  it("nenhuma métrica provisória mostra um número, e todas dizem TODO", () => {
-    for (const metric of metrics) {
-      expect(metric.value).not.toMatch(/\d/);
-      expect(metric.label).toMatch(/TODO/);
-    }
-  });
-
-  it("frase, sobre, avatar e currículo dizem TODO na tela", () => {
-    const resume = hero.links.find((link) => link.href.endsWith(".pdf"));
-    for (const text of [
-      hero.tagline,
-      hero.avatar.alt,
-      resume?.label,
-      ...about.paragraphs,
-    ]) {
-      expect(text).toMatch(/TODO/);
-    }
-  });
-
-  it("stack e experiência dizem TODO em cada item e não mostram número", () => {
+describe("dados das seções", () => {
+  it("nenhum texto está em branco", () => {
     const texts = [
-      ...stack.flatMap((category) => category.technologies),
-      ...experiences.flatMap(({ company, role, period, highlights }) => [
-        company,
-        role,
-        period,
-        ...highlights,
-      ]),
+      hero.avatar.alt,
+      hero.role,
+      hero.tagline,
+      ...hero.links.map((link) => link.label),
+      ...metrics.flatMap(({ value, label }) => [value, label]),
+      ...about.paragraphs,
+      ...stack.flatMap(({ label, technologies }) => [label, ...technologies]),
     ];
-    expect(texts.length).toBeGreaterThan(0);
-    for (const text of texts) {
-      expect(text).toMatch(/TODO/);
-      expect(text).not.toMatch(/\d/);
-    }
+    for (const text of texts) expect(text.trim()).not.toBe("");
   });
-});
 
-describe("dados do hero e das métricas", () => {
   it("tem de 3 a 4 métricas, com ids únicos", () => {
     expect(metrics.length).toBeGreaterThanOrEqual(3);
     expect(metrics.length).toBeLessThanOrEqual(4);

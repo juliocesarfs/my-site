@@ -1,4 +1,5 @@
-// Experiências, na ordem em que aparecem na timeline. TODO: dados reais do operador.
+// Experiências, na ordem em que aparecem na timeline.
+// SIMULADO: empresas, cargos, períodos e resultados são fictícios até a #10.
 
 /** De 2 a 4 resultados por experiência. */
 export type Highlights =
@@ -17,23 +18,23 @@ export interface Experience {
 export const experiences: readonly Experience[] = [
   {
     id: "experiencia-1",
-    company: "TODO: empresa atual",
-    role: "TODO: cargo atual",
-    period: "TODO: início – atual",
+    company: "Lorem Ipsum Ltda.",
+    role: "Engenheiro Lorem Ipsum",
+    period: "Ano 3 – atual",
     highlights: [
-      "TODO: resultado com métrica, por exemplo redução de XX% na latência",
-      "TODO: resultado com métrica, por exemplo XX requisições por dia",
+      "Lorem ipsum dolor sit amet, consectetur 40% adipiscing elit",
+      "Sed do eiusmod tempor incididunt ut labore: 2M de magna aliqua por dia",
+      "Ut enim ad minim veniam, quis nostrud exercitation ullamco",
     ],
   },
   {
     id: "experiencia-2",
-    company: "TODO: empresa anterior",
-    role: "TODO: cargo anterior",
-    period: "TODO: início – fim",
+    company: "Dolor Sit Amet S.A.",
+    role: "Desenvolvedor Dolor Sit",
+    period: "Ano 1 – Ano 3",
     highlights: [
-      "TODO: resultado com métrica, por exemplo redução de XX% no custo",
-      "TODO: resultado com métrica, por exemplo XX serviços migrados",
-      "TODO: decisão técnica e seu impacto",
+      "Duis aute irure dolor in reprehenderit, 15 voluptate velit esse",
+      "Excepteur sint occaecat cupidatat non proident, 30% sunt in culpa",
     ],
   },
 ];

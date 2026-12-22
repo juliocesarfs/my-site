@@ -1,4 +1,5 @@
-// Tecnologias por categoria. TODO: lista real do operador.
+// Tecnologias por categoria.
+// SIMULADO: as tecnologias são fictícias até a #10 trazer a lista real.
 
 export interface StackCategory {
   readonly id: string;
@@ -8,10 +9,10 @@ export interface StackCategory {
 }
 
 export const stack: readonly StackCategory[] = [
-  { id: "linguagens", label: "Linguagens", technologies: ["TODO: linguagem"] },
-  { id: "frameworks", label: "Frameworks", technologies: ["TODO: framework"] },
-  { id: "bancos", label: "Bancos de dados", technologies: ["TODO: banco de dados"] },
-  { id: "mensageria", label: "Mensageria", technologies: ["TODO: fila ou broker"] },
-  { id: "cloud", label: "Cloud e infra", technologies: ["TODO: provedor", "TODO: ferramenta"] },
-  { id: "observabilidade", label: "Observabilidade", technologies: ["TODO: ferramenta"] },
+  { id: "linguagens", label: "Linguagens", technologies: ["Lorem Lang", "Ipsum Script"] },
+  { id: "frameworks", label: "Frameworks", technologies: ["Dolor Framework", "Sit Boot"] },
+  { id: "bancos", label: "Bancos de dados", technologies: ["Amet SQL", "Lorem Cache"] },
+  { id: "mensageria", label: "Mensageria", technologies: ["Ipsum Queue"] },
+  { id: "cloud", label: "Cloud e infra", technologies: ["Dolor Cloud", "Sit Containers"] },
+  { id: "observabilidade", label: "Observabilidade", technologies: ["Amet Metrics", "Lorem Logs"] },
 ];

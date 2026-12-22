@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { about } from "../src/content/about";
 import { experiences } from "../src/content/experience";
+import { hero } from "../src/content/hero";
+import { metrics } from "../src/content/metrics";
 import { stack } from "../src/content/stack";
 import { textContrasts } from "./support/content-contrast";
 import { exposeNavBackground, navPixelContrasts, type NavPixelContrast } from "./support/nav-pixels";
@@ -22,7 +25,14 @@ for (const glass of [true, false]) {
     const texts = contrasts.map((sample) => sample.text);
     // O coletor precisa ter visto cada tipo de superfície da fatia.
     expect(texts).toEqual(
-      expect.arrayContaining(["Falar comigo", "Ver projetos", "GitHub", "whoami", "XX%", "Sobre"]),
+      expect.arrayContaining([
+        hero.tagline,
+        ...hero.actions.map(({ label }) => label),
+        ...hero.links.map(({ label }) => label),
+        ...hero.terminal.lines.map(({ text }) => text),
+        ...metrics.flatMap(({ value, label }) => [value, label]),
+        ...about.paragraphs,
+      ]),
     );
     const [experience] = experiences;
     expect(texts).toEqual(

@@ -58,6 +58,16 @@ describe("Home", () => {
     }
   });
 
+  it("não mostra TODO na navegação nem nas seções com conteúdo próprio", () => {
+    const { container } = render(<Home />);
+    const own = sectionsIn("main").filter(({ placeholder }) => placeholder === undefined);
+    for (const id of ["navegacao", ...own.map((section) => section.id)]) {
+      const region = container.querySelector(`#${id}`)!;
+      const alts = Array.from(region.querySelectorAll("img"), (image) => image.alt);
+      expect([region.textContent, ...alts].join(" ")).not.toMatch(/TODO/);
+    }
+  });
+
   it("liga cada âncora da navegação a uma seção existente", () => {
     const { container } = render(<Home />);
     const nav = screen.getByRole("navigation");

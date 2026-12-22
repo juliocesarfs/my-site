@@ -31,10 +31,11 @@ export interface HeroContent {
 }
 
 export const hero: HeroContent = {
-  // TODO: trocar pela foto real.
-  avatar: { src: "/avatar-todo.svg", alt: "TODO: foto de perfil (avatar provisório)" },
+  // SIMULADO: avatar neutro até a #10 trazer a foto.
+  avatar: { src: "/avatar-todo.svg", alt: "Avatar neutro ilustrativo" },
   role: "Engenheiro de Software Backend",
-  tagline: "TODO: frase de posicionamento, com o que eu construo no backend e qual o impacto.",
+  // SIMULADO: frase de exemplo até a #10.
+  tagline: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
   actions: [
     { label: "Falar comigo", target: "contato", emphasis: "primary" },
     { label: "Ver projetos", target: "projetos", emphasis: "secondary" },
@@ -43,8 +44,8 @@ export const hero: HeroContent = {
   links: [
     { label: "GitHub", href: "https://github.com/juliocesarfs" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/juliocesarafs/" },
-    // TODO: trocar pelo currículo real.
-    { label: "Currículo (TODO: provisório)", href: "/curriculo-todo.pdf" },
+    // SIMULADO: PDF provisório até a #10 trazer o currículo.
+    { label: "Currículo", href: "/curriculo-todo.pdf" },
   ],
   terminal: {
     title: "backend.log",
@@ -54,7 +55,8 @@ export const hero: HeroContent = {
       { kind: "command", text: "cat foco.txt" },
       { kind: "output", text: "APIs, sistemas distribuídos, bancos de dados, cloud" },
       { kind: "command", text: "tail -n 1 app.log" },
-      { kind: "output", text: "[info] TODO: linha de log de exemplo" },
+      // SIMULADO: linha de log de exemplo.
+      { kind: "output", text: "[info] lorem ipsum dolor sit amet" },
     ],
   },
 };
