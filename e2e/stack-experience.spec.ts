@@ -27,23 +27,25 @@ for (const width of [375, 1440]) {
         const item = items.nth(index);
         await expect(item.locator(".glass")).toBeVisible();
         await expect(item.getByRole("heading", { level: 3 })).toHaveText(experience.role);
-        await expect(item.getByText(experience.company, { exact: true })).toBeVisible();
-        await expect(item.getByText(experience.period, { exact: true })).toBeVisible();
+        await expect(item.locator("p")).toHaveText([experience.company, experience.period]);
         await expect(item.locator("ul > li")).toHaveText([...experience.highlights]);
       }
     });
 
     test("aguentam textos longos sem rolagem horizontal nem sobreposição", async ({ page }) => {
       await page.goto("/");
+      // O Reveal só fica visível depois da hidratação; trocar o texto antes confunde o React.
+      await page.locator("#stack").scrollIntoViewIfNeeded();
+      await expect(page.locator("#stack [data-reveal]")).toHaveAttribute("data-reveal", "visible");
       const result = await page.evaluate((text) => {
         const leaves = Array.from(
-          document.querySelectorAll<HTMLElement>("#stack .glass *, #experiencia .glass *"),
+          document.querySelectorAll<HTMLElement>(".hero__tagline, .about p, .metric p, .stack-category *, .experience *"),
         ).filter((element) => element.childElementCount === 0);
         for (const leaf of leaves) leaf.textContent = text;
 
         const root = document.documentElement;
         const blocks = Array.from(
-          document.querySelectorAll("#stack .glass, #experiencia .glass"),
+          document.querySelectorAll(".about, .metric, .stack-category, .experience"),
           (card) => ({ card: card.getBoundingClientRect(), leaves: leaves.filter((l) => card.contains(l)) }),
         );
         const overlaps = (a: DOMRect, b: DOMRect) =>

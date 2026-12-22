@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { hero as content } from "../src/content/hero";
 import { waitScrollSettled } from "./support/scroll";
 
 const EXTERNAL_LINKS = ["https://github.com/juliocesarfs", "https://www.linkedin.com/in/juliocesarafs/"];
@@ -20,7 +21,7 @@ for (const width of [375, 1440]) {
       const pieces = [
         avatar,
         hero.getByRole("heading", { level: 1 }),
-        hero.getByText("Engenheiro de Software Backend"),
+        hero.locator(".hero__role", { hasText: content.role }),
         hero.getByRole("link", { name: "Falar comigo" }),
         hero.getByRole("link", { name: "Ver projetos" }),
         hero.getByRole("link", { name: "GitHub" }),

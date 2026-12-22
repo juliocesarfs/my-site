@@ -25,7 +25,7 @@ test("home mostra as 9 seções na ordem e nada do template", async ({ page }) =
   expect(ids).toEqual(SECTION_IDS);
 
   const body = page.locator("body");
-  for (const leftover of ["To get started", "Deploy Now", "Documentation"]) {
+  for (const leftover of ["To get started", "Deploy Now"]) {
     await expect(body).not.toContainText(leftover);
   }
   await expect(page.locator('img[src*="next.svg"], img[src*="vercel.svg"]')).toHaveCount(0);

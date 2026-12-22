@@ -12,6 +12,12 @@
     min-width: 0;
   }
 
+  /* Palavra maior que a coluna quebra, em vez de alargar a página. */
+  .hero__intro,
+  .about {
+    overflow-wrap: anywhere;
+  }
+
   .hero__avatar {
     border-radius: 9999px;
     border: 2px solid var(--accent-violet);

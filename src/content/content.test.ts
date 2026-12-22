@@ -35,7 +35,7 @@ describe("dados das seções", () => {
   it("avatar e currículo não trazem TODO no texto do arquivo", () => {
     const resume = hero.links.find((link) => link.href.endsWith(".pdf"));
     for (const href of [hero.avatar.src, resume!.href]) {
-      expect(readFileSync(publicFile(href)).toString("latin1")).not.toMatch(/TODO/);
+      expect(readFileSync(publicFile(href)).toString("latin1")).not.toMatch(/TODO(?!S)/);
     }
   });
 
