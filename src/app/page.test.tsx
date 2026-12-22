@@ -1,9 +1,11 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { about } from "@/content/about";
+import { experiences } from "@/content/experience";
 import { hero } from "@/content/hero";
 import { metrics } from "@/content/metrics";
 import { navItems, sections, sectionsIn } from "@/content/sections";
+import { stack } from "@/content/stack";
 import { FakeIntersectionObserver } from "@/test/fake-intersection-observer";
 import Home from "./page";
 
@@ -42,13 +44,15 @@ describe("Home", () => {
     expect(h1[0]).toHaveTextContent("Júlio César");
   });
 
-  it("liga hero, métricas e sobre aos seus dados e mantém o provisório nas demais", () => {
+  it("liga cada seção com conteúdo aos seus dados e mantém o provisório nas demais", () => {
     const { container } = render(<Home />);
     const section = (id: string) => container.querySelector(`section#${id}`);
     expect(section("inicio")).toHaveTextContent(hero.tagline);
     expect(section("metricas")).toHaveTextContent(metrics[0].label);
     expect(section("sobre")).toHaveTextContent(about.paragraphs[0]);
-    for (const { id, placeholder } of sectionsIn("main").slice(3)) {
+    expect(section("stack")).toHaveTextContent(stack[0].technologies[0]);
+    expect(section("experiencia")).toHaveTextContent(experiences[0].role);
+    for (const { id, placeholder } of sectionsIn("main").slice(5)) {
       expect(placeholder).toBeTruthy();
       expect(section(id)).toHaveTextContent(placeholder!);
     }

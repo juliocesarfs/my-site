@@ -1,17 +1,19 @@
 import { expect, test } from "@playwright/test";
+import { experiences } from "../src/content/experience";
+import { stack } from "../src/content/stack";
 import { textContrasts } from "./support/content-contrast";
 import { exposeNavBackground, navPixelContrasts, type NavPixelContrast } from "./support/nav-pixels";
 import { disableBackdropFilter } from "./support/no-backdrop-filter";
 
 const AA_NORMAL_TEXT = 4.5;
 const SCROLL_STEP = 20;
-const SCOPE = "#inicio *, #metricas *, #sobre *";
+const SCOPE = "#inicio *, #metricas *, #sobre *, #stack *, #experiencia *";
 
 // Fundo parado: a medição não depende do instante da animação.
 test.use({ reducedMotion: "reduce" });
 
 for (const glass of [true, false]) {
-  test(`todo texto do hero, métricas e sobre tem contraste AA ${glass ? "com" : "sem"} backdrop-filter`, async ({
+  test(`todo texto do hero à experiência tem contraste AA ${glass ? "com" : "sem"} backdrop-filter`, async ({
     page,
   }) => {
     if (!glass) await disableBackdropFilter(page);
@@ -22,6 +24,16 @@ for (const glass of [true, false]) {
     expect(texts).toEqual(
       expect.arrayContaining(["Falar comigo", "Ver projetos", "GitHub", "whoami", "XX%", "Sobre"]),
     );
+    const [experience] = experiences;
+    expect(texts).toEqual(
+      expect.arrayContaining([
+        ...stack.flatMap((category) => category.technologies),
+        experience.company,
+        experience.role,
+        experience.period,
+        ...experience.highlights,
+      ]),
+    );
     expect(contrasts.filter((sample) => sample.ratio < AA_NORMAL_TEXT)).toEqual([]);
   });
 }
@@ -30,12 +42,12 @@ for (const width of [375, 1440]) {
   test(`nav mantém AA nos pixels da tela enquanto o conteúdo passa por baixo em ${width}px`, async ({
     page,
   }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(180_000);
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await exposeNavBackground(page);
     const end = await page.evaluate(
-      () => document.getElementById("stack")!.getBoundingClientRect().top + window.scrollY,
+      () => document.getElementById("experiencia")!.getBoundingClientRect().bottom + window.scrollY,
     );
 
     const contrasts: NavPixelContrast[] = [];

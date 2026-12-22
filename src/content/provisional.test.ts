@@ -2,8 +2,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { about } from "./about";
+import { experiences } from "./experience";
 import { hero } from "./hero";
 import { metrics } from "./metrics";
+import { stack } from "./stack";
 
 const publicFile = (href: string) => join(process.cwd(), "public", href);
 
@@ -25,6 +27,23 @@ describe("conteúdo provisório", () => {
       ...about.paragraphs,
     ]) {
       expect(text).toMatch(/TODO/);
+    }
+  });
+
+  it("stack e experiência dizem TODO em cada item e não mostram número", () => {
+    const texts = [
+      ...stack.flatMap((category) => category.technologies),
+      ...experiences.flatMap(({ company, role, period, highlights }) => [
+        company,
+        role,
+        period,
+        ...highlights,
+      ]),
+    ];
+    expect(texts.length).toBeGreaterThan(0);
+    for (const text of texts) {
+      expect(text).toMatch(/TODO/);
+      expect(text).not.toMatch(/\d/);
     }
   });
 });

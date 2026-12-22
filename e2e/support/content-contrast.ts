@@ -9,7 +9,8 @@ export interface TextContrast {
 /**
  * Contraste de todo elemento com texto próprio dentro de `scope`, na pior
  * composição: fundos dos ancestrais sobre a página e sobre cada blob na
- * opacidade máxima. Falha se encontrar imagem de fundo, que o cálculo não modela.
+ * opacidade máxima. Falha se encontrar imagem de fundo ou `opacity` menor que 1,
+ * que o cálculo não modela.
  */
 export async function textContrasts(page: Page, scope: string): Promise<TextContrast[]> {
   const { samples, pageBg, blobs } = await page.evaluate((selector) => {
@@ -25,6 +26,9 @@ export async function textContrasts(page: Page, scope: string): Promise<TextCont
           const style = getComputedStyle(node);
           if (style.backgroundImage !== "none") {
             throw new Error(`Imagem de fundo não modelada em ${node.className}`);
+          }
+          if (Number(style.opacity) < 1) {
+            throw new Error(`opacity ${style.opacity} não modelada em ${node.className}`);
           }
           layers.push(style.backgroundColor);
         }
