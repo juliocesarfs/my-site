@@ -1,4 +1,4 @@
-// Textos globais da interface (fora das seções). Provisórios até a fatia 2.
+// Textos globais da interface (fora das seções). TODO: marca definitiva.
 
 export interface SiteContent {
   /** Marca exibida na navegação. */

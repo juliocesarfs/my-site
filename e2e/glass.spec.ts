@@ -1,26 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import { contrastRatio, over, parseColor, withAlpha, type Rgba } from "./support/color";
+import { disableBackdropFilter } from "./support/no-backdrop-filter";
 
 const AA_NORMAL_TEXT = 4.5;
-
-/**
- * Emula um navegador sem backdrop-filter: reescreve o CSS servido para que a
- * propriedade não exista. O `@supports` passa a ser falso e as declarações
- * viram inválidas, como num navegador sem suporte.
- */
-async function disableBackdropFilter(page: Page): Promise<{ rewritten: number }> {
-  const counter = { rewritten: 0 };
-  await page.route("**/*.css", async (route) => {
-    const response = await route.fetch();
-    const css = await response.text();
-    if (css.includes("backdrop-filter")) counter.rewritten += 1;
-    await route.fulfill({
-      response,
-      body: css.replaceAll("backdrop-filter", "x-unsupported-backdrop-filter"),
-    });
-  });
-  return counter;
-}
 
 async function glassStyles(page: Page, selector: string) {
   return page.locator(selector).first().evaluate((element) => {
@@ -85,14 +67,10 @@ test("com glass, a nav fixa mantém AA com qualquer conteúdo passando por baixo
   await page.goto("/");
   const samples = await textSamples(page);
   const glass = parseColor((await glassStyles(page, ".site-nav")).background);
-  // Pior caso: além do fundo, o texto mais claro da página (títulos) sem
-  // nenhum desfoque atrás do glass.
-  const contentBehind = await page.evaluate(() =>
-    ["#inicio-titulo", "#sobre-titulo"].map(
-      (selector) => getComputedStyle(document.querySelector(selector)!).color,
-    ),
-  );
-  const backdrops = [...worstBackdrops(samples), ...contentBehind.map(parseColor)];
+  // Limite, em vez de lista de elementos: branco e preto puros sem desfoque.
+  // Nenhum conteúdo (texto, botão, foto) pode ser mais claro ou mais escuro.
+  const extremes = ["rgb(255, 255, 255)", "rgb(0, 0, 0)"].map(parseColor);
+  const backdrops = [...worstBackdrops(samples), ...extremes];
   const surfaces = backdrops.map((backdrop) => over(glass, backdrop));
   const activeSurfaces = surfaces.map((surface) => over(parseColor(samples.activeBg), surface));
 

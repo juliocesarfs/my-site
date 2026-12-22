@@ -1,6 +1,9 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { navItems, sections } from "@/content/sections";
+import { about } from "@/content/about";
+import { hero } from "@/content/hero";
+import { metrics } from "@/content/metrics";
+import { navItems, sections, sectionsIn } from "@/content/sections";
 import { FakeIntersectionObserver } from "@/test/fake-intersection-observer";
 import Home from "./page";
 
@@ -36,6 +39,19 @@ describe("Home", () => {
     const h1 = screen.getAllByRole("heading", { level: 1 });
     expect(h1).toHaveLength(1);
     expect(h1[0].closest("section")).toHaveAttribute("id", "inicio");
+    expect(h1[0]).toHaveTextContent("Júlio César");
+  });
+
+  it("liga hero, métricas e sobre aos seus dados e mantém o provisório nas demais", () => {
+    const { container } = render(<Home />);
+    const section = (id: string) => container.querySelector(`section#${id}`);
+    expect(section("inicio")).toHaveTextContent(hero.tagline);
+    expect(section("metricas")).toHaveTextContent(metrics[0].label);
+    expect(section("sobre")).toHaveTextContent(about.paragraphs[0]);
+    for (const { id, placeholder } of sectionsIn("main").slice(3)) {
+      expect(placeholder).toBeTruthy();
+      expect(section(id)).toHaveTextContent(placeholder!);
+    }
   });
 
   it("liga cada âncora da navegação a uma seção existente", () => {

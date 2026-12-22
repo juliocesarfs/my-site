@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { waitScrollSettled } from "./support/scroll";
 
 const NAV_IDS = ["inicio", "metricas", "sobre", "stack", "experiencia", "projetos", "contato"];
 
@@ -7,29 +8,6 @@ async function currentHrefs(page: Page) {
     .getByRole("navigation")
     .locator('li a[aria-current="true"]')
     .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
-}
-
-/**
- * Espera a rolagem do clique chegar ao destino e parar. Primeiro o título
- * precisa entrar na viewport (sob carga, a rolagem suave pode começar com
- * atraso e dois scrollY iguais antes dela não provam nada); depois, dois
- * scrollY iguais com 200 ms de intervalo.
- */
-async function waitScrollSettled(page: Page, id: string) {
-  await expect
-    .poll(async () => {
-      const box = await page.locator(`#${id}-titulo`).boundingBox();
-      return box !== null && box.y + box.height <= page.viewportSize()!.height;
-    })
-    .toBe(true);
-  await expect
-    .poll(async () => {
-      const first = await page.evaluate(() => window.scrollY);
-      await page.waitForTimeout(200);
-      const second = await page.evaluate(() => window.scrollY);
-      return first === second;
-    })
-    .toBe(true);
 }
 
 test.describe("navegação por âncora", () => {

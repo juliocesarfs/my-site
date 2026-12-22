@@ -1,4 +1,4 @@
-import { SectionPlaceholder } from "@/components/section-placeholder";
+import { MainSection } from "@/components/main-section";
 import { SiteNav } from "@/components/site-nav";
 import { getSection, navItems, sectionsIn } from "@/content/sections";
 import { site } from "@/content/site";
@@ -14,7 +14,7 @@ export default function Home() {
       </header>
       <main className="page-main">
         {sectionsIn("main").map((section) => (
-          <SectionPlaceholder key={section.id} section={section} />
+          <MainSection key={section.id} section={section} />
         ))}
       </main>
       <footer id={footer.id} className="site-footer font-mono text-muted">

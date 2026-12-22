@@ -1,0 +1,161 @@
+/* Estilos do hero, das métricas e do sobre. Carregado depois de globals.css. */
+@layer components {
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  /* Deixa as colunas encolherem abaixo da largura do conteúdo. */
+  .hero > * {
+    min-width: 0;
+  }
+
+  .hero__avatar {
+    border-radius: 9999px;
+    border: 2px solid var(--accent-violet);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__role {
+    color: var(--accent-cyan-soft);
+    margin-bottom: 1rem;
+  }
+
+  .hero__tagline {
+    max-width: 36rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero__actions,
+  .hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero__links {
+    column-gap: 1.5rem;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  .hero__links a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+
+  .hero__links a:hover {
+    color: var(--accent-cyan-soft);
+  }
+
+  .button {
+    border-radius: 9999px;
+    border: 1px solid var(--accent-cyan);
+    padding: 0.625rem 1.25rem;
+    font-weight: 600;
+  }
+
+  .button--primary {
+    background: var(--accent-cyan);
+    color: var(--background);
+  }
+
+  .button--primary:hover {
+    background: var(--accent-cyan-soft);
+  }
+
+  .button--secondary:hover {
+    background: rgb(34 211 238 / 0.14);
+  }
+
+  /* ---------- Terminal ---------- */
+  .terminal {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  .terminal__title {
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .terminal__line--command {
+    color: var(--terminal-green);
+  }
+
+  .terminal__line--command::before {
+    content: "$ ";
+  }
+
+  .terminal__cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    vertical-align: text-bottom;
+    background: var(--terminal-green);
+  }
+
+  /* ---------- Métricas e sobre ---------- */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .metric {
+    padding: 1.25rem;
+    overflow-wrap: break-word;
+  }
+
+  .metric__value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .metric__label {
+    font-size: 0.875rem;
+  }
+
+  .about {
+    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+    line-height: 1.6;
+  }
+
+  .about p + p {
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .metrics-grid {
+      grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Para em menos de 5 s (WCAG 2.2.2). */
+  .terminal__cursor {
+    animation: cursor-blink 1.2s steps(1) 4;
+  }
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
