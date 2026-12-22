@@ -8,5 +8,4 @@
   <rect width="112" height="112" fill="url(#g)"/>
   <circle cx="56" cy="40" r="17" fill="#a9b1c6"/>
   <path d="M22 96a34 30 0 0 1 68 0v16H22z" fill="#a9b1c6"/>
-  <text x="56" y="94" text-anchor="middle" font-family="monospace" font-size="16" font-weight="700" fill="#070912">TODO</text>
 </svg>

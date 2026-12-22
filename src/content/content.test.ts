@@ -32,6 +32,13 @@ describe("dados das seções", () => {
     expect(existsSync(publicFile(hero.avatar.src))).toBe(true);
   });
 
+  it("avatar e currículo não trazem TODO no texto do arquivo", () => {
+    const resume = hero.links.find((link) => link.href.endsWith(".pdf"));
+    for (const href of [hero.avatar.src, resume!.href]) {
+      expect(readFileSync(publicFile(href)).toString("latin1")).not.toMatch(/TODO/);
+    }
+  });
+
   it("o currículo é um PDF em public/ com a tabela xref íntegra", () => {
     const resume = hero.links.find((link) => link.href.endsWith(".pdf"));
     const pdf = readFileSync(publicFile(resume!.href)).toString("latin1");
