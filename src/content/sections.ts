@@ -1,5 +1,5 @@
 // Registro das seções da home, na ordem em que aparecem na página.
-// Seções com `placeholder` ainda não têm conteúdo (fatias S3 e S4); as demais têm
+// Seções com `placeholder` ainda não têm conteúdo (fatia S4); as demais têm
 // arquivo próprio nesta pasta.
 
 export type SectionRegion = "header" | "main" | "footer";
@@ -50,7 +50,6 @@ export const sections = [
     title: "Stack",
     navLabel: "Stack",
     headingLevel: 2,
-    placeholder: "TODO: tecnologias agrupadas por categoria (fatia 3).",
   },
   {
     id: "experiencia",
@@ -58,7 +57,6 @@ export const sections = [
     title: "Experiência",
     navLabel: "Experiência",
     headingLevel: 2,
-    placeholder: "TODO: timeline de experiência com métricas (fatia 3).",
   },
   {
     id: "projetos",

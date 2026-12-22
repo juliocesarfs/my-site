@@ -55,8 +55,6 @@ describe("registro de seções", () => {
     const all: readonly SectionDefinition[] = sections;
     const withPlaceholder = all.filter((section) => section.placeholder !== undefined);
     expect(withPlaceholder.map((section) => section.id)).toEqual([
-      "stack",
-      "experiencia",
       "projetos",
       "contato",
       "rodape",

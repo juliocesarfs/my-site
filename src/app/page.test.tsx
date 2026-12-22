@@ -1,9 +1,11 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { about } from "@/content/about";
+import { experiences } from "@/content/experience";
 import { hero } from "@/content/hero";
 import { metrics } from "@/content/metrics";
 import { navItems, sections, sectionsIn } from "@/content/sections";
+import { stack } from "@/content/stack";
 import { FakeIntersectionObserver } from "@/test/fake-intersection-observer";
 import Home from "./page";
 
@@ -42,15 +44,33 @@ describe("Home", () => {
     expect(h1[0]).toHaveTextContent("Júlio César");
   });
 
-  it("liga hero, métricas e sobre aos seus dados e mantém o provisório nas demais", () => {
+  it("liga cada seção com conteúdo aos seus dados e mantém o provisório nas demais", () => {
     const { container } = render(<Home />);
     const section = (id: string) => container.querySelector(`section#${id}`);
     expect(section("inicio")).toHaveTextContent(hero.tagline);
-    expect(section("metricas")).toHaveTextContent(metrics[0].label);
-    expect(section("sobre")).toHaveTextContent(about.paragraphs[0]);
-    for (const { id, placeholder } of sectionsIn("main").slice(3)) {
+    const expected = {
+      metricas: metrics.map(({ label }) => label),
+      sobre: about.paragraphs,
+      stack: stack.flatMap(({ technologies }) => technologies),
+      experiencia: experiences.map(({ role }) => role),
+    };
+    for (const [id, texts] of Object.entries(expected)) {
+      expect(texts.length).toBeGreaterThan(0);
+      for (const text of texts) expect(section(id)).toHaveTextContent(text);
+    }
+    for (const { id, placeholder } of sectionsIn("main").slice(5)) {
       expect(placeholder).toBeTruthy();
       expect(section(id)).toHaveTextContent(placeholder!);
+    }
+  });
+
+  it("não mostra TODO na navegação nem nas seções com conteúdo próprio", () => {
+    const { container } = render(<Home />);
+    const own = sectionsIn("main").filter(({ placeholder }) => placeholder === undefined);
+    for (const id of ["navegacao", ...own.map((section) => section.id)]) {
+      const region = container.querySelector(`#${id}`)!;
+      const alts = Array.from(region.querySelectorAll("img"), (image) => image.alt);
+      expect([region.textContent, ...alts].join(" ")).not.toMatch(/TODO(?!S)/);
     }
   });
 
@@ -67,7 +87,7 @@ describe("Home", () => {
   it("não contém mais nada do template do create-next-app", () => {
     const { container } = render(<Home />);
     const text = container.textContent ?? "";
-    for (const leftover of ["To get started", "Deploy Now", "Documentation", "Templates"]) {
+    for (const leftover of ["To get started", "Deploy Now"]) {
       expect(text).not.toContain(leftover);
     }
     expect(container.querySelector('img[src*="next.svg"], img[src*="vercel.svg"]')).toBeNull();

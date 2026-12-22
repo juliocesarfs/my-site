@@ -4,32 +4,24 @@ import { describe, expect, it } from "vitest";
 import { about } from "./about";
 import { hero } from "./hero";
 import { metrics } from "./metrics";
+import { stack } from "./stack";
 
 const publicFile = (href: string) => join(process.cwd(), "public", href);
 
-// Ao receber um dado real do operador, troque o conteúdo e a expectativa aqui.
-describe("conteúdo provisório", () => {
-  it("nenhuma métrica provisória mostra um número, e todas dizem TODO", () => {
-    for (const metric of metrics) {
-      expect(metric.value).not.toMatch(/\d/);
-      expect(metric.label).toMatch(/TODO/);
-    }
-  });
-
-  it("frase, sobre, avatar e currículo dizem TODO na tela", () => {
-    const resume = hero.links.find((link) => link.href.endsWith(".pdf"));
-    for (const text of [
-      hero.tagline,
+describe("dados das seções", () => {
+  it("nenhum texto está em branco", () => {
+    const texts = [
       hero.avatar.alt,
-      resume?.label,
+      hero.role,
+      hero.tagline,
+      ...hero.links.map((link) => link.label),
+      ...metrics.flatMap(({ value, label }) => [value, label]),
       ...about.paragraphs,
-    ]) {
-      expect(text).toMatch(/TODO/);
-    }
+      ...stack.flatMap(({ label, technologies }) => [label, ...technologies]),
+    ];
+    for (const text of texts) expect(text.trim()).not.toBe("");
   });
-});
 
-describe("dados do hero e das métricas", () => {
   it("tem de 3 a 4 métricas, com ids únicos", () => {
     expect(metrics.length).toBeGreaterThanOrEqual(3);
     expect(metrics.length).toBeLessThanOrEqual(4);
@@ -38,6 +30,13 @@ describe("dados do hero e das métricas", () => {
 
   it("o avatar existe em public/", () => {
     expect(existsSync(publicFile(hero.avatar.src))).toBe(true);
+  });
+
+  it("avatar e currículo não trazem TODO no texto do arquivo", () => {
+    const resume = hero.links.find((link) => link.href.endsWith(".pdf"));
+    for (const href of [hero.avatar.src, resume!.href]) {
+      expect(readFileSync(publicFile(href)).toString("latin1")).not.toMatch(/TODO(?!S)/);
+    }
   });
 
   it("o currículo é um PDF em public/ com a tabela xref íntegra", () => {

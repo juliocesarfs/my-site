@@ -1,4 +1,4 @@
-// Textos globais da interface (fora das seções). TODO: marca definitiva.
+// Textos globais da interface (fora das seções).
 
 export interface SiteContent {
   /** Marca exibida na navegação. */
@@ -8,6 +8,6 @@ export interface SiteContent {
 }
 
 export const site: SiteContent = {
-  brand: "TODO.dev",
+  brand: "Júlio César",
   navAriaLabel: "Navegação principal",
 };
